@@ -23,6 +23,9 @@ namespace_imports = [
 ]
 
 blob_fixups: blob_fixups_user_type = {
+    # Camera - Dependencies - ENN: libOpenCL is only a symlink to libGLES_mali here
+    'vendor/lib64/libenn_user_driver_gpu_lib.so': blob_fixup()
+        .replace_needed('libOpenCL.so', 'libGLES_mali.so'),
     # Sensors: libhidltransport is an empty stub on current Android
     (
         'vendor/lib64/sensors.inputvirtual.so',
