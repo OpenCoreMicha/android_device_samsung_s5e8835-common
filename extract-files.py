@@ -23,6 +23,16 @@ namespace_imports = [
 ]
 
 blob_fixups: blob_fixups_user_type = {
+    # Security - Keymint: stock service and libraries link the Android 13 BoringSSL
+    (
+        'vendor/bin/hw/android.hardware.security.keymint-service.samsung',
+        'vendor/lib64/libskeymint10device.so',
+        'vendor/lib64/libskeymint_cli.so',
+    ): blob_fixup()
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
+    'vendor/etc/init/android.hardware.security.keymint-service.samsung.rc': blob_fixup()
+        .regex_replace('/vendor/bin/hw/android.hardware.security.keymint-service\n',
+                       '/vendor/bin/hw/android.hardware.security.keymint-service.samsung\n'),
     # Camera - Dependencies - ENN: libOpenCL is only a symlink to libGLES_mali here
     'vendor/lib64/libenn_user_driver_gpu_lib.so': blob_fixup()
         .replace_needed('libOpenCL.so', 'libGLES_mali.so'),

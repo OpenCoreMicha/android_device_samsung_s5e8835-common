@@ -224,8 +224,10 @@ PRODUCT_PACKAGES += init.s5e8835.recovery.rc
 # Security - Gatekeeper
 PRODUCT_PACKAGES += android.hardware.gatekeeper-service.teegris
 
-# Security - Keymint
-PRODUCT_PACKAGES += android.hardware.security.keymint-service.samsung
+# Security - Keymint (stock X510XXSGEZI3 service, KeyMint V2)
+PRODUCT_PACKAGES += \
+    android.hardware.hardware_keystore_V2.xml \
+    android.hardware.security.keymint-service.samsung
 
 # Shipping level
 BOARD_SHIPPING_API_LEVEL := 33
