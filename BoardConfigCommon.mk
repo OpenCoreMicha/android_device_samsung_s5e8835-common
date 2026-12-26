@@ -22,8 +22,11 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
     ANDROID_MAJOR_VERSION=t
 
 # Kernel - Toolchain: AOSP clang r450784d, the compiler of the stock kernel.
-# TEMPORARY: lives outside the source tree until it is hosted in a repo, see PORTING.md.
-TARGET_KERNEL_CLANG_PATH := $(HOME)/android/toolchains/clang-r450784d
+# Fetch it once with device/samsung/s5e8835-common/scripts/fetch-kernel-clang.sh
+TARGET_KERNEL_CLANG_PATH := $(BUILD_TOP)/prebuilts/clang/kernel/linux-x86/clang-r450784d
+ifeq ($(wildcard $(TARGET_KERNEL_CLANG_PATH)/bin/clang),)
+$(error Kernel clang r450784d not found in $(TARGET_KERNEL_CLANG_PATH); run device/samsung/s5e8835-common/scripts/fetch-kernel-clang.sh from the top of the source tree)
+endif
 
 # Kernel - Modules
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat device/samsung/$(TARGET_DEVICE)/configs/kernel/modules.load))
