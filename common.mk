@@ -234,7 +234,7 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper-service.teegris
 PRODUCT_PACKAGES += android.hardware.security.keymint-service.samsung
 
 # Shipping level
-BOARD_SHIPPING_API_LEVEL := 31
+BOARD_SHIPPING_API_LEVEL := 33
 
 # Sensors
 PRODUCT_PACKAGES += android.hardware.sensors-service.samsung-multihal
