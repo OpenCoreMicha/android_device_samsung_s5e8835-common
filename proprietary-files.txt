@@ -103,7 +103,7 @@ vendor/etc/dqe/wcgLut.xml
 
 # Display - HDR
 vendor/lib64/libhdr10p_meta_plugin_default.so
-vendor/lib64/libhdr_plugin.so
+vendor/lib64/libhdr_plugin.so;MODULE=libhdr_plugin_s5e8835
 vendor/lib64/vendor.samsung.libcolor.custom.so
 
 # GNSS
