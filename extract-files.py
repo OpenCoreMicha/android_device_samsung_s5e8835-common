@@ -105,10 +105,6 @@ module.proprietary_files[0].add_post_makefile_generation_fn(
     partial(write_product_copy_files, files=[File('vendor/firmware/gnss.bin')]),
 )
 
-module.add_proprietary_file(
-    'products/ril/proprietary-files.txt'
-).add_copy_files_guard('TARGET_HAS_RIL', 'true')
-
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)
     utils.run()
