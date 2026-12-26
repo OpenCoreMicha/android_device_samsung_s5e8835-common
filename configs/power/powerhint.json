@@ -5,7 +5,7 @@
             "Path": "/dev/cluster1_freq_min",
             "Values": [
                 "2400000",
-                "2288000",
+                "2304000",
                 "2208000",
                 "2112000",
                 "2016000",
@@ -52,7 +52,7 @@
                 "2016000",
                 "2112000",
                 "2208000",
-                "2288000",
+                "2304000",
                 "2400000",
                 "-1"
             ],
@@ -116,52 +116,55 @@
             "Name": "GPUMinFreq",
             "Path": "/sys/kernel/gpu/gpu_min_clock",
             "Values": [
-                "897000",
-                "806000",
-                "702000",
-                "611000",
-                "507000",
-                "403000",
-                "312000",
-                "208000",
-                "104000",
+                "949000",
+                "845000",
+                "754000",
+                "650000",
+                "552000",
+                "455000",
+                "351000",
+                "221000",
                 "0"
             ],
-            "DefaultIndex": 9,
+            "DefaultIndex": 8,
             "ResetOnInit": true
         },
         {
             "Name": "GPUMaxFreq",
             "Path": "/sys/kernel/gpu/gpu_max_clock",
             "Values": [
-                "104000",
-                "208000",
-                "312000",
-                "403000",
-                "507000",
-                "611000",
-                "702000",
-                "806000",
-                "897000",
+                "221000",
+                "351000",
+                "455000",
+                "552000",
+                "650000",
+                "754000",
+                "845000",
+                "949000",
                 "0"
             ],
-            "DefaultIndex": 9,
+            "DefaultIndex": 8,
             "ResetOnInit": true
         },
         {
             "Name": "MIFMinFreq",
             "Path": "/sys/devices/platform/17000010.devfreq_mif/devfreq/17000010.devfreq_mif/scaling_devfreq_min",
             "Values": [
+                "3172000",
+                "2730000",
+                "2535000",
+                "2288000",
                 "2093000",
                 "1794000",
-                "1539000",
+                "1541000",
                 "1352000",
                 "1014000",
                 "845000",
                 "676000",
-                "546000"
+                "546000",
+                "421000"
             ],
-            "DefaultIndex": 7,
+            "DefaultIndex": 11,
             "ResetOnInit": true
         },
         {
@@ -174,11 +177,15 @@
                 "845000",
                 "1014000",
                 "1352000",
-                "1539000",
+                "1541000",
                 "1794000",
-                "2093000"
+                "2093000",
+                "2288000",
+                "2535000",
+                "2730000",
+                "3172000"
             ],
-            "DefaultIndex": 8,
+            "DefaultIndex": 12,
             "ResetOnInit": true
         },
         {
@@ -367,13 +374,13 @@
             "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "507000"
+            "Value": "552000"
         },
         {
             "PowerHint": "DISPLAY_UPDATE_IMMINENT",
             "Node": "GPUMinFreq",
             "Duration": 100,
-            "Value": "611000"
+            "Value": "650000"
         },
         {
             "PowerHint": "DISPLAY_UPDATE_IMMINENT",
@@ -451,7 +458,7 @@
             "PowerHint": "LOW_POWER",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "897000"
+            "Value": "949000"
         },
         {
             "PowerHint": "LOW_POWER",
@@ -475,7 +482,7 @@
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "507000"
+            "Value": "552000"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -511,19 +518,19 @@
             "PowerHint": "FIXED_PERFORMANCE",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "312000"
+            "Value": "351000"
         },
         {
             "PowerHint": "FIXED_PERFORMANCE",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "312000"
+            "Value": "351000"
         },
         {
             "PowerHint": "VR",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "702000"
+            "Value": "754000"
         },
         {
             "PowerHint": "VR",
@@ -565,7 +572,7 @@
             "PowerHint": "VR_SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "611000"
+            "Value": "650000"
         },
         {
             "PowerHint": "VR_SUSTAINED_PERFORMANCE",
@@ -625,7 +632,7 @@
             "PowerHint": "LAUNCH",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "897000"
+            "Value": "949000"
         },
         {
             "PowerHint": "LAUNCH",
@@ -637,7 +644,7 @@
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "897000"
+            "Value": "949000"
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
@@ -697,7 +704,7 @@
             "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "403000"
+            "Value": "455000"
         },
         {
             "PowerHint": "CAMERA_STREAMING_SECURE",
@@ -793,7 +800,7 @@
             "PowerHint": "GAME_LOADING",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "806000"
+            "Value": "845000"
         },
         {
             "PowerHint": "GAME_LOADING",
@@ -817,7 +824,7 @@
             "PowerHint": "DISPLAY_CHANGE",
             "Node": "GPUMinFreq",
             "Duration": 2000,
-            "Value": "312000"
+            "Value": "351000"
         },
         {
             "PowerHint": "DISPLAY_CHANGE",
