@@ -14,6 +14,17 @@ BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_CONFIG := s5e8835_defconfig $(TARGET_DEVICE).config
 TARGET_KERNEL_SOURCE := kernel/samsung/s5e8835
 
+# Kernel - Build environment (Samsung build_kernel.sh; Kbuild reads TARGET_SOC,
+# e.g. drivers/scsi/ufs includes drivers/scsi/ufs/$(TARGET_SOC))
+TARGET_KERNEL_ADDITIONAL_FLAGS += \
+    TARGET_SOC=$(TARGET_SOC) \
+    PLATFORM_VERSION=13 \
+    ANDROID_MAJOR_VERSION=t
+
+# Kernel - Toolchain: AOSP clang r450784d, the compiler of the stock kernel.
+# TEMPORARY: lives outside the source tree until it is hosted in a repo, see PORTING.md.
+TARGET_KERNEL_CLANG_PATH := $(HOME)/android/toolchains/clang-r450784d
+
 # Kernel - Modules
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat device/samsung/$(TARGET_DEVICE)/configs/kernel/modules.load))
 BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
@@ -21,6 +32,7 @@ BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD)
 BOARD_VENDOR_RAMDISK_FRAGMENTS := dlkm
 BOARD_VENDOR_RAMDISK_FRAGMENT.dlkm.KERNEL_MODULE_DIRS := top
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat device/samsung/$(TARGET_DEVICE)/configs/kernel/modules.load.vendor_dlkm))
 
 # Partitions
 BOARD_USES_METADATA_PARTITION := true
