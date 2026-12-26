@@ -23,6 +23,11 @@ namespace_imports = [
 ]
 
 blob_fixups: blob_fixups_user_type = {
+    # GNSS: gps.sh only selects a debug gps.cfg when Samsung silent logging is on;
+    # start gpsd with the normal config directly and drop the logging triggers
+    'vendor/etc/init/init.gps.rc': blob_fixup()
+        .regex_replace(r'\n.*:[\s\S]*', '\n')
+        .regex_replace('/vendor/bin/hw/gps.sh', '/vendor/bin/hw/gpsd -c /vendor/etc/gnss/gps.cfg'),
     # Security - Keymint: stock service and libraries link the Android 13 BoringSSL
     (
         'vendor/bin/hw/android.hardware.security.keymint-service.samsung',

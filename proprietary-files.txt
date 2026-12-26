@@ -107,7 +107,6 @@ vendor/lib64/libhdr_plugin.so;MODULE=libhdr_plugin_s5e8835
 vendor/lib64/vendor.samsung.libcolor.custom.so
 
 # GNSS
-vendor/bin/hw/gps.sh
 vendor/bin/hw/gpsd
 vendor/bin/hw/vendor.samsung.hardware.gnss-service
 vendor/etc/gnss/ca.pem
