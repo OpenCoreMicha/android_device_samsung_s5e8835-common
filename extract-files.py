@@ -19,7 +19,7 @@ from extract_utils.makefiles import write_product_copy_files
 
 
 namespace_imports = [
-    'device/samsung/s5e8825-common',
+    'device/samsung/s5e8835-common',
     'hardware/samsung',
     'hardware/samsung_slsi-linaro/exynos',
     'hardware/samsung_slsi-linaro/graphics',
@@ -74,7 +74,7 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .add_needed('android.hardware.security.rkp-V1-ndk.so')
         .add_needed('libbase_shim.so')
-        .add_needed('libcrypto_shim.s5e8825.so')
+        .add_needed('libcrypto_shim.s5e8835.so')
         .replace_needed('android.hardware.security.keymint-V1-ndk_platform.so', 'android.hardware.security.keymint-V1-ndk.so')
         .replace_needed('android.hardware.security.secureclock-V1-ndk_platform.so', 'android.hardware.security.secureclock-V1-ndk.so')
         .replace_needed('android.hardware.security.sharedsecret-V1-ndk_platform.so', 'android.hardware.security.sharedsecret-V1-ndk.so')
@@ -91,7 +91,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    's5e8825-common',
+    's5e8835-common',
     'samsung',
     namespace_imports=namespace_imports,
     blob_fixups=blob_fixups,

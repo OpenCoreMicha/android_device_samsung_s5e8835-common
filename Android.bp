@@ -4,5 +4,5 @@
 //
 
 soong_namespace {
-    imports: ["vendor/samsung/s5e8825-common"],
+    imports: ["vendor/samsung/s5e8835-common"],
 }

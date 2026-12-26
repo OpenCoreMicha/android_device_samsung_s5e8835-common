@@ -11,8 +11,8 @@ TARGET_CPU_VARIANT := cortex-a76
 
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
-TARGET_KERNEL_CONFIG := s5e8825_defconfig $(TARGET_DEVICE).config
-TARGET_KERNEL_SOURCE := kernel/samsung/s5e8825
+TARGET_KERNEL_CONFIG := s5e8835_defconfig $(TARGET_DEVICE).config
+TARGET_KERNEL_SOURCE := kernel/samsung/s5e8835
 
 # Kernel - Modules
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat device/samsung/$(TARGET_DEVICE)/configs/kernel/modules.load))
@@ -60,7 +60,7 @@ TARGET_USERIMAGES_USE_F2FS := true
 # Partitions - Kernel
 BOARD_BOOTCONFIG := buildtime_bootconfig=enable
 BOARD_BOOT_HEADER_VERSION := 4
-BOARD_DTB_CFG := device/samsung/s5e8825-common/configs/kernel/dtb.cfg
+BOARD_DTB_CFG := device/samsung/s5e8835-common/configs/kernel/dtb.cfg
 BOARD_DTBO_CFG := device/samsung/$(TARGET_DEVICE)/configs/kernel/dtbo.cfg
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
@@ -70,7 +70,7 @@ BOARD_RAMDISK_USE_LZ4 := true
 # Partitions - Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
 BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version 2
-TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab_s5e8825.recovery
+TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab_s5e8835.recovery
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
 # Partitions - Size
@@ -82,19 +82,19 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 100663296
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 33554432
 
 # Platform
-TARGET_BOARD_PLATFORM := erd8825
-TARGET_BOOTLOADER_BOARD_NAME := s5e8825
-TARGET_SOC := s5e8825
+TARGET_BOARD_PLATFORM := erd8835
+TARGET_BOOTLOADER_BOARD_NAME := s5e8835
+TARGET_SOC := s5e8835
 
 # Platform - Linaro
-include hardware/samsung_slsi-linaro/config/BoardConfig8825.mk
+include hardware/samsung_slsi-linaro/config/BoardConfig8835.mk
 
 # Releasetools - Extension
-TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/s5e8825-common/scripts/releasetools
+TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/s5e8835-common/scripts/releasetools
 
 # SELinux
 BOARD_SEPOLICY_TEE_FLAVOR := teegris
-BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/s5e8825-common/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/s5e8835-common/sepolicy/vendor
 include device/samsung_slsi/sepolicy/sepolicy.mk
 
 # Wi-Fi

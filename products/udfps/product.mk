@@ -17,7 +17,7 @@ PRODUCT_PACKAGES += \
     SystemUIOverlayUdfps
 
 # Properties
-TARGET_VENDOR_PROP += device/samsung/s5e8825-common/products/udfps/configs/props/vendor.prop
+TARGET_VENDOR_PROP += device/samsung/s5e8835-common/products/udfps/configs/props/vendor.prop
 
 # Sensors
 PRODUCT_PACKAGES += sensors.samsung

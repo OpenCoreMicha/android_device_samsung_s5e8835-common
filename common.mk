@@ -21,7 +21,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/media_vendor.mk)
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 # Inherit the common vendor configuration
-$(call inherit-product, vendor/samsung/s5e8825-common/s5e8825-common-vendor.mk)
+$(call inherit-product, vendor/samsung/s5e8835-common/s5e8835-common-vendor.mk)
 
 # Audio
 PRODUCT_PACKAGES += \
@@ -30,12 +30,12 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.service \
     android.hardware.bluetooth.audio-impl \
     audio.bluetooth.default \
-    audio.primary.erd8825 \
+    audio.primary.erd8835 \
     audio.r_submix.default \
     audio.usbv2.default
 
-$(call soong_config_set,exynos_audio,proxy_header,//device/samsung/s5e8825-common:audio_proxy_headers)
-$(call soong_config_set,exynos_audio,sec_resampler_library,//vendor/samsung/s5e8825-common:libSamsungPostProcessConvertor)
+$(call soong_config_set,exynos_audio,proxy_header,//device/samsung/s5e8835-common:audio_proxy_headers)
+$(call soong_config_set,exynos_audio,sec_resampler_library,//vendor/samsung/s5e8835-common:libSamsungPostProcessConvertor)
 $(call soong_config_set_bool,exynos_audio,support_direct_multi_channel_stream,true)
 $(call soong_config_set_bool,exynos_audio,use_offload_effect_library,true)
 $(call soong_config_set_bool,exynos_audio,use_sec_audio_dynamic_nrec,true)
@@ -151,10 +151,10 @@ PRODUCT_PACKAGES += \
 
 # Init
 PRODUCT_PACKAGES += \
-    fstab.s5e8825.vendor \
-    fstab.s5e8825.vendor_ramdisk \
-    init.s5e8825.rc \
-    ueventd.s5e8825.rc
+    fstab.s5e8835.vendor \
+    fstab.s5e8835.vendor_ramdisk \
+    init.s5e8835.rc \
+    ueventd.s5e8835.rc
 
 # Kernel - Modules
 PRODUCT_PACKAGES += toolbox.vendor_ramdisk
@@ -223,12 +223,12 @@ PRODUCT_PACKAGES += android.hardware.power-service.pixel-libperfmgr
 PRODUCT_PACKAGES += powerhint.json
 
 # Properties
-TARGET_PRODUCT_PROP += device/samsung/s5e8825-common/configs/props/product.prop
-TARGET_SYSTEM_EXT_PROP += device/samsung/s5e8825-common/configs/props/system_ext.prop
-TARGET_VENDOR_PROP += device/samsung/s5e8825-common/configs/props/vendor.prop
+TARGET_PRODUCT_PROP += device/samsung/s5e8835-common/configs/props/product.prop
+TARGET_SYSTEM_EXT_PROP += device/samsung/s5e8835-common/configs/props/system_ext.prop
+TARGET_VENDOR_PROP += device/samsung/s5e8835-common/configs/props/vendor.prop
 
 # Recovery - Init
-PRODUCT_PACKAGES += init.s5e8825.recovery.rc
+PRODUCT_PACKAGES += init.s5e8835.recovery.rc
 
 # Security - Gatekeeper
 PRODUCT_PACKAGES += android.hardware.gatekeeper-service.teegris
@@ -248,7 +248,7 @@ PRODUCT_PACKAGES += hals.conf
 # Soong - Namespaces
 PRODUCT_SOONG_NAMESPACES += \
     bootable/deprecated-ota \
-    device/samsung/s5e8825-common \
+    device/samsung/s5e8835-common \
     hardware/google/interfaces \
     hardware/google/pixel/power-libperfmgr \
     hardware/samsung \
@@ -261,7 +261,7 @@ PRODUCT_SOONG_NAMESPACES += \
 $(call inherit-product, hardware/samsung_slsi-linaro/config/config.mk)
 
 # Task Profiles
-PRODUCT_PACKAGES += task_profiles.json.s5e8825
+PRODUCT_PACKAGES += task_profiles.json.s5e8835
 
 # USB
 PRODUCT_PACKAGES += android.hardware.usb-service.samsung
@@ -272,11 +272,11 @@ PRODUCT_PACKAGES += android.hardware.usb.gadget-service.samsung
 $(call soong_config_set,samsungUsbGadgetVars,gadget_name,13200000.dwc3)
 
 # USB - Gadget - Init
-PRODUCT_PACKAGES += init.s5e8825.usb.rc
+PRODUCT_PACKAGES += init.s5e8835.usb.rc
 
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += hardware/samsung/vintf/samsung_framework_compatibility_matrix.xml
-DEVICE_MANIFEST_FILE := device/samsung/s5e8825-common/configs/vintf/manifest.xml
+DEVICE_MANIFEST_FILE := device/samsung/s5e8835-common/configs/vintf/manifest.xml
 
 # Wi-Fi
 PRODUCT_PACKAGES += \

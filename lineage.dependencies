@@ -48,7 +48,7 @@
     "target_path": "hardware/samsung_slsi-linaro/openmax"
   },
   {
-    "repository": "android_kernel_samsung_s5e8825",
-    "target_path": "kernel/samsung/s5e8825"
+    "repository": "android_kernel_samsung_s5e8835",
+    "target_path": "kernel/samsung/s5e8835"
   }
 ]

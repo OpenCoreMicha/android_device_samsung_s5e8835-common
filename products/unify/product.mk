@@ -17,4 +17,4 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += init.unify.rc
 
 # Soong - Namespaces
-PRODUCT_SOONG_NAMESPACES += device/samsung/s5e8825-common/products/unify
+PRODUCT_SOONG_NAMESPACES += device/samsung/s5e8835-common/products/unify

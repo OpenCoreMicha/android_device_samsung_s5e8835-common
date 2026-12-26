@@ -40,7 +40,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.uicc.xml
 
 # Properties
-TARGET_VENDOR_PROP += device/samsung/s5e8825-common/products/phone/configs/props/vendor.prop
+TARGET_VENDOR_PROP += device/samsung/s5e8835-common/products/phone/configs/props/vendor.prop
 
 # RIL
-$(call inherit-product, device/samsung/s5e8825-common/products/ril/product.mk)
+$(call inherit-product, device/samsung/s5e8835-common/products/ril/product.mk)
