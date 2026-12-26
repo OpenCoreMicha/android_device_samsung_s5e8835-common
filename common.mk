@@ -113,8 +113,7 @@ PRODUCT_PACKAGES += fastbootd
 # GMS
 PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 
-# GNSS
-PRODUCT_PACKAGES += android.hardware.gnss@2.1-service.samsung
+# GNSS - stock AIDL service (vendor.samsung.hardware.gnss-service), shipped as a blob
 
 # Graphics
 PRODUCT_PACKAGES += \
