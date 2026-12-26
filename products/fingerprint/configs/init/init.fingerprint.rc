@@ -4,6 +4,10 @@
 #
 
 on boot
+    # Goodix GW39B side sensor node (from stock X510XXSGEZI3 init.fingerprint.rc)
+    chmod 0660 /dev/goodix_fp
+    chown system system /dev/goodix_fp
+
     chown system radio /sys/class/fingerprint/fingerprint/type_check
     chown system radio /sys/class/fingerprint/fingerprint/name
     chown system radio /sys/class/fingerprint/fingerprint/vendor
