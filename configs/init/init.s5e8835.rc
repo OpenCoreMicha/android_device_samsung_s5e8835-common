@@ -30,7 +30,7 @@ on init
 
     # Change CPUFreq governor to EGO
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor energy_aware
-    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor energy_aware
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor energy_aware
 
     # Change CPUIdle governor to HALO
     write /sys/devices/system/cpu/cpuidle/current_governor halo
@@ -112,9 +112,9 @@ on init
     chmod 664 /dev/cpuset/restricted/cpus
     chmod 664 /dev/cpuset/system-background/cpus
     chmod 664 /dev/cpuset/top-app/cpus
-    write /dev/cpuset/background/cpus 0-3
-    write /dev/cpuset/foreground/cpus 0-4,6-7
-    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/background/cpus 0-2
+    write /dev/cpuset/foreground/cpus 0-2,4-7
+    write /dev/cpuset/system-background/cpus 0-2
     write /dev/cpuset/top-app/cpus 0-7
 
     # foreground-boost
@@ -136,7 +136,7 @@ on init
     write /dev/cpuset/foreground-boost/cpus 0-7
 
     mkdir /dev/cpuset/surfaceflinger
-    write /dev/cpuset/surfaceflinger/cpus 6-7
+    write /dev/cpuset/surfaceflinger/cpus 4-7
     write /dev/cpuset/surfaceflinger/mems 0
     chown system system /dev/cpuset/surfaceflinger
     chown system system /dev/cpuset/surfaceflinger/tasks
@@ -638,7 +638,7 @@ on boot
 
     # SDHMS Slowdown : Cpuset
     mkdir /dev/cpuset/abnormal
-    write /dev/cpuset/abnormal/cpus 0-3
+    write /dev/cpuset/abnormal/cpus 0-2
     copy /dev/cpuset/mems /dev/cpuset/abnormal/mems
 
     chown system system /dev/cpuset/abnormal
