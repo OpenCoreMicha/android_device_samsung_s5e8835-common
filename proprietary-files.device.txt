@@ -54,6 +54,15 @@ vendor/firmware/SetMultiCalInfo.bin
 vendor/firmware/is_mcu_fw.bin
 vendor/firmware/pablo_icpufw.bin
 
+# Fingerprint (loaded by android.hardware.biometrics.fingerprint-service.samsung)
+vendor/lib64/libegis_fp_normal_sensor_test.so
+vendor/lib64/libgf_in_system_lib.so
+vendor/lib64/libqfp_sensortest.so
+vendor/lib64/libsfp_sensor.so
+vendor/lib64/libsfp_teegw.so
+vendor/lib64/libsynaFpSensorTestNwd.so
+vendor/lib64/vendor.samsung.hardware.biometrics.fingerprint-V1-ndk.so
+
 # Firmware
 vendor/firmware/mfc_fw.bin
 vendor/firmware/os.checked.bin
