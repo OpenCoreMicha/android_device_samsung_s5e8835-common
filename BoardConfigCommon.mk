@@ -23,7 +23,7 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
 
 # Kernel - Toolchain: AOSP clang r450784d, the compiler of the stock kernel.
 # Fetch it once with device/samsung/s5e8835-common/scripts/fetch-kernel-clang.sh
-TARGET_KERNEL_CLANG_PATH := $(BUILD_TOP)/prebuilts/clang/kernel/linux-x86/clang-r450784d
+TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/kernel/linux-x86/clang-r450784d)
 ifeq ($(wildcard $(TARGET_KERNEL_CLANG_PATH)/bin/clang),)
 $(error Kernel clang r450784d not found in $(TARGET_KERNEL_CLANG_PATH); run device/samsung/s5e8835-common/scripts/fetch-kernel-clang.sh from the top of the source tree)
 endif
