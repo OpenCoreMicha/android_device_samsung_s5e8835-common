@@ -75,17 +75,25 @@ TARGET_USERIMAGES_USE_F2FS := true
 # Partitions - Kernel
 BOARD_BOOTCONFIG := buildtime_bootconfig=enable
 BOARD_BOOT_HEADER_VERSION := 4
+# Base, page size, offsets and cmdline as in the stock X510XXSGEZI3 images:
+#   vendor_boot (v4): page 4096, kernel 0x10008000, ramdisk 0x10000000, tags 0x10000000,
+#                     dtb 0x11f00000, vendor cmdline "bootconfig loop.max_part=7"
+#   recovery (v2):    page 4096, kernel 0x10008000, ramdisk 0x10000000, tags 0x10000000,
+#                     dtb 0x10000000, cmdline "bootconfig buildtime_bootconfig=enable loop.max_part=7"
+BOARD_KERNEL_BASE := 0x10000000
+BOARD_KERNEL_CMDLINE := loop.max_part=7
+BOARD_KERNEL_PAGESIZE := 4096
 BOARD_DTB_CFG := device/samsung/s5e8835-common/configs/kernel/dtb.cfg
 BOARD_DTBO_CFG := device/samsung/$(TARGET_DEVICE)/configs/kernel/dtbo.cfg
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
-BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION) --kernel_offset 0x00008000 --ramdisk_offset 0x00000000 --tags_offset 0x00000000 --dtb_offset 0x01f00000
 BOARD_INIT_BOOT_HEADER_VERSION := 4
 BOARD_RAMDISK_USE_LZ4 := true
 
 # Partitions - Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
-BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version 2
+BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version 2 --kernel_offset 0x00008000 --ramdisk_offset 0x00000000 --tags_offset 0x00000000 --dtb_offset 0x00000000 --cmdline "bootconfig buildtime_bootconfig=enable loop.max_part=7"
 TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab_s5e8835.recovery
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
