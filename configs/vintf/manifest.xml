@@ -54,6 +54,14 @@
             <name>IKeyMintDevice</name>
             <instance>default</instance>
         </interface>
+    </hal>
+    <!-- Stock lists this in the keymint entry; current libvintf wants it in its
+         own entry because it is in the android.hardware.security.rkp module.
+         Version 2: libskeymint10device.so carries AIDL hash
+         207c9f218b9b9e4e74ff5232eb16511eca9d7d2e (= rkp/keymint v2). -->
+    <hal format="aidl">
+        <name>android.hardware.security.keymint</name>
+        <version>2</version>
         <interface>
             <name>IRemotelyProvisionedComponent</name>
             <instance>default</instance>
