@@ -28,12 +28,16 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/init.gps.rc': blob_fixup()
         .regex_replace(r'\n.*:[\s\S]*', '\n')
         .regex_replace('/vendor/bin/hw/gps.sh', '/vendor/bin/hw/gpsd -c /vendor/etc/gnss/gps.cfg'),
-    # Security - Keymint: stock service and libraries link the Android 13 BoringSSL
+    # Security - Keymint: stock service and libraries link the Android 13 BoringSSL.
+    # The stock keymint-V2-ndk still held IRemotelyProvisionedComponent; it is in
+    # the separate rkp module now, v2 (same AIDL hash 207c9f21... as keymint v2)
     (
         'vendor/bin/hw/android.hardware.security.keymint-service.samsung',
         'vendor/lib64/libskeymint10device.so',
-        'vendor/lib64/libskeymint_cli.so',
     ): blob_fixup()
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so')
+        .add_needed('android.hardware.security.rkp-V2-ndk.so'),
+    'vendor/lib64/libskeymint_cli.so': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
     'vendor/etc/init/android.hardware.security.keymint-service.samsung.rc': blob_fixup()
         .regex_replace('/vendor/bin/hw/android.hardware.security.keymint-service\n',
