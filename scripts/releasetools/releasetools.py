@@ -8,9 +8,11 @@ import re
 import common
 
 
+# Stock firmware versions are model + 8 characters: 13 or 14 for phones
+# (A536B...), 12 for 4-character tablet models (X510XXSGEZI3).
 def IsFirmwareVersion(version):
     return (
-        len(version) in (13, 14)
+        len(version) in (12, 13, 14)
         and version.isascii()
         and version.isalnum()
         and version.isupper()
@@ -22,10 +24,16 @@ def IsFirmwareVersion(version):
     )
 
 
-def ReadFirmwareVersion(data, suffix=''):
+# sep: also try the text before the first sep; the X510 modem.bin has its
+# version only as X510XXSGEZI3_CL<changelist>_QB<id><date>.
+def ReadFirmwareVersion(data, suffix='', sep=None):
     strings = (
-        match[0].decode('ascii') for match in re.finditer(rb'[ -~]{13,}', data)
+        match[0].decode('ascii') for match in re.finditer(rb'[ -~]{12,}', data)
     )
+    if sep:
+        strings = (
+            part for text in strings for part in (text, text.split(sep)[0])
+        )
     versions = (
         text.removesuffix(suffix) for text in strings if text.endswith(suffix)
     )
@@ -36,6 +44,15 @@ def FirmwareModel(prefix):
     if not prefix.startswith('SC'):
         return f'SM-{prefix}'
     return f'SC-{prefix[2:]}' if prefix[2].isdigit() else prefix
+
+
+# Bootloaders accepted besides the one matching the shipped TEE apps.
+# SM-X510: the supported setup is the X510XXSGEZI3 BL with the One UI 7
+# X510XXS8CYG1 sboot (sboot swap). That sboot reports
+# ro.boot.bootloader=X510XXS8CYG1 while TrustZone is X510XXSGEZI3.
+EXTRA_BOOTLOADERS = {
+    'SM-X510': ['X510XXS8CYG1'],
+}
 
 
 def ReadSupportedFirmware(input_zip):
@@ -61,6 +78,8 @@ def ReadSupportedFirmware(input_zip):
     supported: dict[str, list[str]] = {}
     for version in sorted(alternates - {default}) + [default]:
         supported.setdefault(FirmwareModel(version[:-8]), []).append(version)
+    for model, versions in supported.items():
+        versions[:0] = EXTRA_BOOTLOADERS.get(model, [])
     return supported
 
 
@@ -91,7 +110,11 @@ def AppendAssertions(info, input_zip):
         )
         append('    endif;')
         if len(versions) > 1:
-            append(f'    if getprop("ro.boot.bootloader") != "{latest}" then')
+            current = ' && '.join(
+                f'getprop("ro.boot.bootloader") != "{version}"'
+                for version in [latest] + EXTRA_BOOTLOADERS.get(model, [])
+            )
+            append(f'    if {current} then')
             append(
                 f'      ui_print("WARNING: You are not running '
                 f'{latest} firmware. '
@@ -131,7 +154,7 @@ def AppendInstallEnd(info, input_zip):
     append('if getprop("ro.boot.custom_bootloader") != "1" then')
     for path in modems:
         data = input_zip.read(path)
-        version = ReadFirmwareVersion(data)
+        version = ReadFirmwareVersion(data, sep='_')
         prefix, revision = version[:-8], version[-5]
         check = (
             '/system/bin/strings /dev/block/by-name/radio | '
