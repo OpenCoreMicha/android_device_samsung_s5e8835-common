@@ -37,8 +37,10 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-v33.so')
         .add_needed('android.hardware.security.rkp-V2-ndk.so'),
+    # libskeymint_cli.so also imports the pre-template android::base::Trim(const std::string&)
     'vendor/lib64/libskeymint_cli.so': blob_fixup()
-        .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so')
+        .add_needed('libbase_shim.so'),
     'vendor/etc/init/android.hardware.security.keymint-service.samsung.rc': blob_fixup()
         .regex_replace('/vendor/bin/hw/android.hardware.security.keymint-service\n',
                        '/vendor/bin/hw/android.hardware.security.keymint-service.samsung\n'),
