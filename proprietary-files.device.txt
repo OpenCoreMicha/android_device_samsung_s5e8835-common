@@ -46,6 +46,7 @@ vendor/firmware/wifi/mx140_bt.hcf
 
 # Camera
 vendor/lib64/hw/camera.s5e8835.so
+vendor/lib64/vendor.samsung.hardware.thermal@1.0.so
 
 # Camera - Firmware
 vendor/firmware/OD_V2.4.3_05_11_QVGA_QUARTZ_ENN_RGB1P.nnc
