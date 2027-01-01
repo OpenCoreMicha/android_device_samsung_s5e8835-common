@@ -31,13 +31,14 @@ blob_fixups: blob_fixups_user_type = {
     # Security - Keymint: stock service and libraries link the Android 13 BoringSSL.
     # The stock keymint-V2-ndk still held IRemotelyProvisionedComponent; it is in
     # the separate rkp module now, v2 (same AIDL hash 207c9f21... as keymint v2)
-    (
-        'vendor/bin/hw/android.hardware.security.keymint-service.samsung',
-        'vendor/lib64/libskeymint10device.so',
-    ): blob_fixup()
+    'vendor/bin/hw/android.hardware.security.keymint-service.samsung': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-v33.so')
         .add_needed('android.hardware.security.rkp-V2-ndk.so'),
-    # libskeymint_cli.so also imports the pre-template android::base::Trim(const std::string&)
+    # The libraries also import the pre-template android::base::Trim(const std::string&)
+    'vendor/lib64/libskeymint10device.so': blob_fixup()
+        .replace_needed('libcrypto.so', 'libcrypto-v33.so')
+        .add_needed('android.hardware.security.rkp-V2-ndk.so')
+        .add_needed('libbase_shim.so'),
     'vendor/lib64/libskeymint_cli.so': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-v33.so')
         .add_needed('libbase_shim.so'),
