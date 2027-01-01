@@ -137,7 +137,8 @@ def AppendImage(info, name, partition, data, indent=''):
 
 
 def AppendInstallEnd(info, input_zip):
-    for partition in ('dtbo', 'vbmeta', 'vendor_boot'):
+    # init_boot: s5e8835 launched with it (boot header v4); s5e8825 had none
+    for partition in ('dtbo', 'init_boot', 'vbmeta', 'vendor_boot'):
         name = f'{partition}.img'
         AppendImage(info, name, partition, input_zip.read(f'IMAGES/{name}'))
 
